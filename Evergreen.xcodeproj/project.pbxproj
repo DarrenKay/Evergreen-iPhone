@@ -1,151 +1,263 @@
 // !$*UTF8*$!
 {
-"archiveVersion" = "1";
-"classes" = {
-};
-"objectVersion" = "56";
-"objects" = {
-"49DAB5697B6433548A8DCB4B" = {
-"isa" = "PBXFileReference";
-"lastKnownFileType" = "sourcecode.swift";
-"path" = "Evergreen.swift";
-"sourceTree" = "<group>";
-};
-"CA84D1343B96BAA8137C943E" = {
-"isa" = "PBXFileReference";
-"lastKnownFileType" = "folder";
-"path" = "Web";
-"sourceTree" = "<group>";
-};
-"7D1043473D55BFA90E8530D3" = {
-"isa" = "PBXFileReference";
-"explicitFileType" = "wrapper.application";
-"path" = "Evergreen.app";
-"sourceTree" = "BUILT_PRODUCTS_DIR";
-};
-"FBDC4F23F93125BBEEAE800C" = {
-"isa" = "PBXGroup";
-"children" = ("7D1043473D55BFA90E8530D3",);
-"name" = "Products";
-"sourceTree" = "<group>";
-};
-"A1F13B3BC20A296E08C212BE" = {
-"isa" = "PBXGroup";
-"children" = ("49DAB5697B6433548A8DCB4B","CA84D1343B96BAA8137C943E","FBDC4F23F93125BBEEAE800C",);
-"sourceTree" = "<group>";
-};
-"043C4C7E36A22E252853569F" = {
-"isa" = "PBXBuildFile";
-"fileRef" = "49DAB5697B6433548A8DCB4B";
-};
-"F27FEDE2220BCD326AEE3E86" = {
-"isa" = "PBXSourcesBuildPhase";
-"buildActionMask" = "2147483647";
-"files" = ("043C4C7E36A22E252853569F",);
-"runOnlyForDeploymentPostprocessing" = "0";
-};
-"7561BFB015D8F536760CB671" = {
-"isa" = "PBXFrameworksBuildPhase";
-"buildActionMask" = "2147483647";
-"files" = ();
-"runOnlyForDeploymentPostprocessing" = "0";
-};
-"04200CFFD12D083534B07BB1" = {
-"isa" = "PBXBuildFile";
-"fileRef" = "CA84D1343B96BAA8137C943E";
-};
-"3685E330EC5277A9DD5661C6" = {
-"isa" = "PBXResourcesBuildPhase";
-"buildActionMask" = "2147483647";
-"files" = ("04200CFFD12D083534B07BB1",);
-"runOnlyForDeploymentPostprocessing" = "0";
-};
-"7082CC0B6FC1282FCEABD07A" = {
-"isa" = "XCBuildConfiguration";
-"name" = "Debug";
-"buildSettings" = {
-"PRODUCT_NAME" = "Evergreen";
-"PRODUCT_BUNDLE_IDENTIFIER" = "uk.personal.evergreenplanner.localtest.darren";
-"GENERATE_INFOPLIST_FILE" = "YES";
-"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
-"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
-"MARKETING_VERSION" = "0.1";
-"CURRENT_PROJECT_VERSION" = "1";
-"CODE_SIGN_STYLE" = "Automatic";
-"TARGETED_DEVICE_FAMILY" = "1,2";
-"SWIFT_VERSION" = "5.0";
-};
-};
-"639A7CA24D39909E713B47F7" = {
-"isa" = "XCBuildConfiguration";
-"name" = "Release";
-"buildSettings" = {
-"PRODUCT_NAME" = "Evergreen";
-"PRODUCT_BUNDLE_IDENTIFIER" = "uk.personal.evergreenplanner.localtest.darren";
-"GENERATE_INFOPLIST_FILE" = "YES";
-"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
-"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
-"MARKETING_VERSION" = "0.1";
-"CURRENT_PROJECT_VERSION" = "1";
-"CODE_SIGN_STYLE" = "Automatic";
-"TARGETED_DEVICE_FAMILY" = "1,2";
-"SWIFT_VERSION" = "5.0";
-};
-};
-"651ECA092BE81738918D8CDB" = {
-"isa" = "XCConfigurationList";
-"buildConfigurations" = ("7082CC0B6FC1282FCEABD07A","639A7CA24D39909E713B47F7",);
-"defaultConfigurationIsVisible" = "0";
-"defaultConfigurationName" = "Release";
-};
-"89E1FD6268CC0F221A2BE178" = {
-"isa" = "XCBuildConfiguration";
-"name" = "Debug";
-"buildSettings" = {
-"SDKROOT" = "iphoneos";
-"IPHONEOS_DEPLOYMENT_TARGET" = "16.0";
-"CLANG_ENABLE_MODULES" = "YES";
-};
-};
-"E6DE6C99132752C914FEF632" = {
-"isa" = "XCBuildConfiguration";
-"name" = "Release";
-"buildSettings" = {
-"SDKROOT" = "iphoneos";
-"IPHONEOS_DEPLOYMENT_TARGET" = "16.0";
-"CLANG_ENABLE_MODULES" = "YES";
-};
-};
-"F8C70E4123C9AE82C42562CC" = {
-"isa" = "XCConfigurationList";
-"buildConfigurations" = ("89E1FD6268CC0F221A2BE178","E6DE6C99132752C914FEF632",);
-"defaultConfigurationIsVisible" = "0";
-"defaultConfigurationName" = "Release";
-};
-"0E8A3AD980EC179856012B7E" = {
-"isa" = "PBXNativeTarget";
-"buildConfigurationList" = "651ECA092BE81738918D8CDB";
-"buildPhases" = ("F27FEDE2220BCD326AEE3E86","7561BFB015D8F536760CB671","3685E330EC5277A9DD5661C6",);
-"buildRules" = ();
-"dependencies" = ();
-"name" = "Evergreen";
-"productName" = "Evergreen";
-"productReference" = "7D1043473D55BFA90E8530D3";
-"productType" = "com.apple.product-type.application";
-};
-"98F54143AB4E86B28C3AFEE0" = {
-"isa" = "PBXProject";
-"buildConfigurationList" = "F8C70E4123C9AE82C42562CC";
-"compatibilityVersion" = "Xcode 14.0";
-"developmentRegion" = "en";
-"hasScannedForEncodings" = "0";
-"knownRegions" = ("en","Base",);
-"mainGroup" = "A1F13B3BC20A296E08C212BE";
-"productRefGroup" = "FBDC4F23F93125BBEEAE800C";
-"projectDirPath" = "";
-"projectRoot" = "";
-"targets" = ("0E8A3AD980EC179856012B7E",);
-};
-};
-"rootObject" = "98F54143AB4E86B28C3AFEE0";
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04200CFFD12D083534B07BB1 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = CA84D1343B96BAA8137C943E /* Web */; };
+		043C4C7E36A22E252853569F /* Evergreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49DAB5697B6433548A8DCB4B /* Evergreen.swift */; };
+		0F02456730C9723100A03C93 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0F02456630C9723100A03C93 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0F02456630C9723100A03C93 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		49DAB5697B6433548A8DCB4B /* Evergreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Evergreen.swift; sourceTree = "<group>"; };
+		7D1043473D55BFA90E8530D3 /* Evergreen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Evergreen.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA84D1343B96BAA8137C943E /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7561BFB015D8F536760CB671 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1F13B3BC20A296E08C212BE = {
+			isa = PBXGroup;
+			children = (
+				0F02456630C9723100A03C93 /* Assets.xcassets */,
+				49DAB5697B6433548A8DCB4B /* Evergreen.swift */,
+				CA84D1343B96BAA8137C943E /* Web */,
+				FBDC4F23F93125BBEEAE800C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FBDC4F23F93125BBEEAE800C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7D1043473D55BFA90E8530D3 /* Evergreen.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0E8A3AD980EC179856012B7E /* Evergreen */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 651ECA092BE81738918D8CDB /* Build configuration list for PBXNativeTarget "Evergreen" */;
+			buildPhases = (
+				F27FEDE2220BCD326AEE3E86 /* Sources */,
+				7561BFB015D8F536760CB671 /* Frameworks */,
+				3685E330EC5277A9DD5661C6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Evergreen;
+			productName = Evergreen;
+			productReference = 7D1043473D55BFA90E8530D3 /* Evergreen.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2720;
+			};
+			buildConfigurationList = F8C70E4123C9AE82C42562CC /* Build configuration list for PBXProject "Evergreen" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A1F13B3BC20A296E08C212BE;
+			productRefGroup = FBDC4F23F93125BBEEAE800C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0E8A3AD980EC179856012B7E /* Evergreen */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3685E330EC5277A9DD5661C6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0F02456730C9723100A03C93 /* Assets.xcassets in Resources */,
+				04200CFFD12D083534B07BB1 /* Web in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F27FEDE2220BCD326AEE3E86 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				043C4C7E36A22E252853569F /* Evergreen.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		639A7CA24D39909E713B47F7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HR7QU96BMK;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.personal.evergreenplanner.localtest.darren;
+				PRODUCT_NAME = Evergreen;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7082CC0B6FC1282FCEABD07A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HR7QU96BMK;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.personal.evergreenplanner.localtest.darren;
+				PRODUCT_NAME = Evergreen;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		89E1FD6268CC0F221A2BE178 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+			};
+			name = Debug;
+		};
+		E6DE6C99132752C914FEF632 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		651ECA092BE81738918D8CDB /* Build configuration list for PBXNativeTarget "Evergreen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7082CC0B6FC1282FCEABD07A /* Debug */,
+				639A7CA24D39909E713B47F7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F8C70E4123C9AE82C42562CC /* Build configuration list for PBXProject "Evergreen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				89E1FD6268CC0F221A2BE178 /* Debug */,
+				E6DE6C99132752C914FEF632 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
 }
