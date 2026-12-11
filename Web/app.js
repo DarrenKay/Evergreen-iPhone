@@ -229,7 +229,7 @@ function drawdownSettings() {
  <p class="note">Gross annual targets apply from retirement. State Pension and defined benefit income count towards each target.</p>` : '');
 }
 function overview(){const rows=simulate(model),ret=rows.find(x=>x.age===model.retire),short=rows.find(x=>x.gap>.01);
- return '<div class="cards">'+card(0,'Wealth at retirement',money(ret.pension+ret.savings),'Pensions and savings at age '+model.retire)+card(1,'Forecast annual income',money(ret.income),money(ret.netIncome)+' after estimated tax · first year')+card(2,model.couple?'Combined State Pensions':'Annual State Pension',money((model.weekly+(model.couple?model.partnerWeekly:0))*52),model.couple?'Annual total once both pensions are in payment':'From age '+model.stateAge+' · '+year(model.stateAge))+'</div><div class="grid"><article class="box"><div class="head"><div><h2>'+(view==='Monthly'?'Monthly spending money':view==='Table'?'Yearly cashflow':'Wealth projection')+'</h2><p class="sub">'+(view==='Monthly'?'Average monthly amounts for each year of retirement.':view==='Table'?'Choose the figures you want to explore.':'Your pension and savings balances over time.')+'</p></div><div class="switch">'+['Chart','Table','Monthly'].map(v=>'<button data-view="'+v+'" class="'+(view===v?'on':'')+'">'+(v==='Table'?'Yearly':v)+'</button>').join('')+'</div></div>'+(view==='Chart'?'<div class="legend"><span><i style="background:#86bda9"></i>Pension pots</span><span><i style="background:#cce6b0"></i>Savings</span></div>'+chart(rows):view==='Monthly'?monthlyView(rows):table(rows))+'<div class="chartfoot">'+(view==='Monthly'?'Annual amounts divided by 12. Net regular income includes savings withdrawals and pensions after tax. One-off lump sums are excluded.':view==='Table'?(model.couple?'Ages shown as you / partner · Today’s money':'Figures in today’s money'):'Opening balances by age · In today’s money')+'</div></article><aside class="box"><h2>Retirement settings</h2><div class="control"><div class="line"><label for="retire">Retirement age</label><input id="retire" aria-label="Retirement age" type="number" min="'+model.age+'" max="'+model.end+'" value="'+model.retire+'"></div><input id="slider" aria-label="Adjust retirement age" type="range" min="'+model.age+'" max="'+model.end+'" value="'+model.retire+'"></div><div class="control line"><label for="ryear">Retirement year</label><input id="ryear" type="number" value="'+year(model.retire)+'" min="'+baseYear+'" max="'+year(model.end)+'"></div>'+drawdownSettings()+strategySettings()+'<div class="panelend"><button data-tab="Assumptions" class="linkbtn">Edit model assumptions</button></div></aside></div><div class="box"><h2>Income outlook</h2>'+retirementBreakdown(rows,ret)+'<p>'+ (short?'Your first projected income shortfall is '+money(short.gap)+' at age '+short.age+' ('+year(short.age)+').':'Your projected income meets your '+(model.useBudget?money(annualBudget(model))+' annual net budget':model.flexible?'age-based gross annual targets':money(model.target)+' gross annual target')+' through age '+model.end+'.')+'</p><button class="linkbtn" data-view="Table">View yearly cashflow</button>'+taxComparison(rows)+extraComparison(rows)+'</div>'}
+ return '<div class="cards">'+card(0,'Wealth at retirement',money(ret.pension+ret.savings),'Pensions and savings at age '+model.retire)+card(1,'Forecast annual income',money(ret.income),money(ret.netIncome)+' after estimated tax · first year')+card(2,model.couple?'Combined State Pensions':'Annual State Pension',money((model.weekly+(model.couple?model.partnerWeekly:0))*52),model.couple?'Annual total once both pensions are in payment':'From age '+model.stateAge+' · '+year(model.stateAge))+'</div><div class="grid"><article class="box"><div class="head"><div><h2>'+(view==='Monthly'?'Monthly spending money':view==='Table'?'Yearly cashflow':'Wealth projection')+'</h2><p class="sub">'+(view==='Monthly'?'Average monthly amounts for each year of retirement.':view==='Table'?'Choose the figures you want to explore.':'Your pension and savings balances over time.')+'</p></div><div class="switch">'+['Chart','Table','Monthly'].map(v=>'<button data-view="'+v+'" class="'+(view===v?'on':'')+'">'+(v==='Table'?'Yearly':v)+'</button>').join('')+'</div></div>'+(view==='Chart'?'<div class="legend"><span><i style="background:#86bda9"></i>Pension pots</span><span><i style="background:#cce6b0"></i>Savings</span></div>'+chart(rows):view==='Monthly'?monthlyView(rows):table(rows))+'<div class="chartfoot">'+(view==='Monthly'?'Annual amounts divided by 12. Net regular income includes savings withdrawals and pensions after tax. One-off lump sums are excluded.':view==='Table'?(model.couple?'Ages shown as you / partner · Today’s money':'Figures in today’s money'):'Opening balances by age · In today’s money')+'</div></article><aside class="box"><h2>Retirement settings</h2><div class="control"><div class="line"><label for="retire">Retirement age</label><input id="retire" aria-label="Retirement age" type="number" min="'+model.age+'" max="'+model.end+'" value="'+model.retire+'"></div><input id="slider" aria-label="Adjust retirement age" type="range" min="'+model.age+'" max="'+model.end+'" value="'+model.retire+'"></div><div class="control line"><label for="ryear">Retirement year</label><input id="ryear" type="number" value="'+year(model.retire)+'" min="'+baseYear+'" max="'+year(model.end)+'"></div>'+drawdownSettings()+strategySettings()+'<div class="panelend"><button data-tab="Assumptions" class="linkbtn">Edit model assumptions</button></div></aside></div><div class="box"><h2>Income outlook</h2>'+retirementBreakdown(rows,ret)+'<p>'+ (short?'Your first projected income shortfall is '+money(short.gap)+' at age '+short.age+' ('+year(short.age)+').':'Your projected income meets your '+(model.useBudget?money(annualBudget(model))+' annual net budget':model.flexible?'age-based gross annual targets':money(model.target)+' gross annual target')+' through age '+model.end+'.')+'</p><button class="linkbtn" data-view="Table">View yearly cashflow</button> <button class="linkbtn" data-tab="What If">Compare a What If scenario</button>'+taxComparison(rows)+extraComparison(rows)+'</div>'}
 function benefitsPanel() {
  const schemes = model.benefits.map((scheme, i) => {
    const name = escapeHtml(scheme.name);
@@ -286,10 +286,101 @@ function household() {
  ${model.couple?'<p class="note">The retirement date and age-based targets follow your age. Targets cover both of you. Your partner’s State Pension is taxed separately. Private pension pots and defined benefit schemes are assigned to you.</p>':''}
  <p><a href="https://www.gov.uk/check-state-pension" target="_blank" rel="noopener">Check your State Pension forecast</a> · <a href="https://www.gov.uk/state-pension-age" target="_blank" rel="noopener">Check your starting age</a></p><button class="btn" data-tab="Overview">View forecast</button></section>`;
 }
+const whatIfKey = 'evergreen-what-if-v1';
+const whatIfInputs = {whatIfAge:'age', whatIfTarget:'targetDelta', whatIfExtra:'extraDelta'};
+let whatIf = {};
+try {
+ const saved = JSON.parse(localStorage.getItem(whatIfKey));
+ if (saved && typeof saved === 'object' && !Array.isArray(saved)) whatIf = saved;
+} catch {}
+function saveWhatIf() {
+ try { localStorage.setItem(whatIfKey, JSON.stringify(whatIf)); } catch {}
+}
+function whatIfSettings(base, draft) {
+ const pensions = base.pots.flatMap((pot, index) => pot.type === 'Pension' ? [{pot,index}] : []);
+ const selected = draft.potIndex === undefined ? pensions[0] :
+   pensions.find(({pot,index}) => index === draft.potIndex && pot.name === draft.potName);
+ const limit = value => Number.isFinite(value) ? Math.max(-100000, Math.min(100000,value)) : 0;
+ const age = Number.isInteger(draft.age) ? draft.age : base.retire - 2;
+ return {
+   age: Math.max(base.age, Math.min(base.end, age)),
+   targetDelta: limit(draft.targetDelta),
+   extraDelta: selected ? limit(draft.extraDelta) : 0,
+   pensions, selected
+ };
+}
+function whatIfPlan(base, settings) {
+ const scenario = structuredClone(base);
+ scenario.retire = settings.age;
+ const annualDelta = settings.targetDelta * 12;
+ const adjust = amount => Math.max(0, amount + annualDelta);
+ if (scenario.useBudget) {
+   // The alternate target is a total, not an edit to any of the saved budget items.
+   scenario.expenses = [{amount:adjust(annualBudget(base)),frequency:'Yearly'}];
+ } else {
+   scenario.target = adjust(base.target);
+   if (base.flexible) {
+     scenario.target70 = adjust(base.target70 ?? base.target);
+     scenario.target80 = adjust(base.target80 ?? base.target);
+   }
+ }
+ if (settings.selected) {
+   const pot = scenario.pots[settings.selected.index];
+   pot.extraMonthly = Math.min(1e7, Math.max(0, (pot.extraMonthly ?? 0) + settings.extraDelta));
+ }
+ return scenario;
+}
+function whatIfSummary(plan) {
+ const rows = simulate(plan);
+ const first = rows.find(row => row.age === plan.retire);
+ const shortfall = rows.find(row => row.age >= plan.retire && row.gap > .01);
+ const beforeState = rows.filter(row => row.age >= plan.retire && row.age < plan.stateAge);
+ return {
+   age: first.age, monthlyTarget: first.target / 12, monthlyNet: first.netIncome / 12,
+   savingsBridge: beforeState.reduce((total,row) => total + row.savingsDraw, 0),
+   pensionBridge: beforeState.reduce((total,row) => total + row.pensionDraw, 0),
+   shortfall: shortfall ? 'Age ' + shortfall.age + ' (' + year(shortfall.age) + ')' : 'None through age ' + plan.end
+ };
+}
+function whatIfResults(settings = whatIfSettings(model, whatIf)) {
+ const scenario = whatIfPlan(model, settings);
+ const a = whatIfSummary(model), b = whatIfSummary(scenario);
+ const rows = [
+   ['Retirement age','Age ' + a.age,'Age ' + b.age],
+   [model.useBudget ? 'Starting target · monthly after tax' : 'Starting target · monthly before tax',money(a.monthlyTarget),money(b.monthlyTarget)],
+   ['First year’s monthly income after tax',money(a.monthlyNet),money(b.monthlyNet)],
+   ['Savings withdrawn before your State Pension age',money(a.savingsBridge),money(b.savingsBridge)],
+   ['Private pension drawn before your State Pension age · gross',money(a.pensionBridge),money(b.pensionBridge)],
+   ['First year below target',a.shortfall,b.shortfall]
+ ];
+ if (settings.selected) {
+   const index = settings.selected.index;
+   rows.splice(2,0,['Extra monthly payment into ' + settings.selected.pot.name,money(model.pots[index].extraMonthly ?? 0),money(scenario.pots[index].extraMonthly)]);
+ }
+ return `<div class="scroll what-if-comparison"><table aria-label="Retirement scenario comparison"><thead><tr><th scope="col">Measure</th><th scope="col">My plan</th><th scope="col">What If</th></tr></thead>
+ <tbody>${rows.map(([label, original, alternate])=>`<tr><th scope="row">${escapeHtml(label)}</th><td>${original}</td><td>${alternate}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note">In today’s pounds. Regular after-tax income includes savings withdrawals but excludes one-off lump sums. Draws are totalled from retirement until your State Pension age or the end of the forecast, whichever comes first. This is an illustration, not a recommendation.</p>`;
+}
+function whatIfPanel() {
+ const settings = whatIfSettings(model, whatIf);
+ const options = settings.pensions.map(({pot,index})=>`<option value="${index}"${index===settings.selected?.index?' selected':''}>${escapeHtml(pot.name)}</option>`).join('');
+ return `<section class="box formbox"><div class="head"><h2>What If</h2><button id="whatIfReset" class="linkbtn">Reset comparison</button></div>
+ <p>Explore a different retirement age, spending target or contribution. Your saved plan stays as it is.</p>
+ <div class="formgrid">
+ ${number('whatIfAge','Retirement age',model.age,model.end,settings.age)}
+ ${number('whatIfTarget',model.useBudget?'Change to monthly budget after tax (£)':'Change to monthly target before tax (£)',-100000,100000,settings.targetDelta,.01)}
+ ${settings.pensions.length?`<div class="field"><label for="whatIfPot">Pension for extra payments</label><select id="whatIfPot"><option value="">No pension change</option>${options}</select></div>` +
+ (settings.selected ? number('whatIfExtra','Change to extra monthly payment (£)',-100000,100000,settings.extraDelta,.01):''):''}
+ </div><p class="note">Enter a negative amount to reduce a target or payment, or 0 to leave it as it is. Amounts cannot go below £0.</p>
+ <div id="whatIfResults" aria-live="polite">${whatIfResults(settings)}</div></section>`;
+}
 function assumptions(){return '<section class="box formbox"><h2>Model assumptions</h2><p>Set your forecast horizon, pension access and tax assumptions.</p><button class="linkbtn" data-tab="Household">Edit birth years and State Pensions</button><div class="formgrid panelend">'+number('end','Your final forecast age',model.retire,115,model.end)+number('access','Your pension access age',18,100,model.access)+'</div>'+taxSettings()+'</section>'}
-function render(){document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')});el('content').innerHTML=tab==='Budget'?budget():tab==='Household'?household():tab==='Overview'?overview():tab==='Assumptions'?assumptions():pots()}
+function render(){document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')});el('content').innerHTML=tab==='Budget'?budget():tab==='Household'?household():tab==='Overview'?overview():tab==='What If'?whatIfPanel():tab==='Assumptions'?assumptions():pots()}
 function save(){try{localStorage.setItem('evergreen-v1',JSON.stringify(model))}catch{}render()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='whatIfReset'){
+   whatIf={};saveWhatIf();render();el('whatIfReset').focus();return;
+ }
  if(b.id==='add-expense'){
    model.expenses.push({name:'New expense',category:'Other',frequency:'Monthly',amount:0});save();
    const name=document.querySelector('.expense:last-of-type input[data-key="name"]');name?.select();return;
@@ -321,6 +412,19 @@ function updateExpense(field){
 document.addEventListener('input',e=>{
  if(updateExpense(e.target))return;
  const f=e.target;
+ if(Object.hasOwn(whatIfInputs,f.id)){
+   if (!f.value || !f.validity.valid) return;
+   const settings=whatIfSettings(model,whatIf);
+   if(f.id==='whatIfExtra'){
+     if(!settings.selected) return;
+     whatIf.potIndex=settings.selected.index;
+     whatIf.potName=settings.selected.pot.name;
+   }
+   whatIf[whatIfInputs[f.id]]=Number(f.value);
+   saveWhatIf();
+   el('whatIfResults').innerHTML=whatIfResults();
+   return;
+ }
  const extraField = /^extraMonthly(\d+)$/.exec(f.id);
  if (extraField) {
    if (!f.validity.valid) return;
@@ -338,6 +442,15 @@ document.addEventListener('input',e=>{
  try{localStorage.setItem('evergreen-v1',JSON.stringify(model))}catch{}
 });
 document.addEventListener('change',e=>{const f=e.target;if(!f.matches('#content input,#content select'))return;if(!f.reportValidity())return;
+ if(f.id==='whatIfPot'){
+   const index=f.value==='' ? null : Number(f.value);
+   const pension=index===null ? null : model.pots[index];
+   whatIf.potIndex=pension?.type==='Pension' ? index : null;
+   whatIf.potName=pension?.type==='Pension' ? pension.name : null;
+   whatIf.extraDelta=0;
+   saveWhatIf();render();el('whatIfPot').focus();return;
+ }
+ if(Object.hasOwn(whatIfInputs,f.id))return;
  if(updateExpense(f))return;
  if(f.id==='useBudget'){model.useBudget=f.checked;save();return}
  if(f.id==='resultGroup'){resultGroup=f.value;render();el('resultGroup').focus();return}
